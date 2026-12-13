@@ -31,7 +31,16 @@ app.add_middleware(
 
 @app.get("/")
 def home():
-    return {"message": "Malnutrition Risk Screening API is running. Visit /docs or open frontend/index.html."}
+    return {
+        "application": "Child Malnutrition Risk Screening System",
+        "status": "running",
+        "endpoints": {
+            "docs": "/docs",
+            "health": "/health",
+            "predict": "/predict",
+            "what_if": "/what-if",
+        },
+    }
 
 
 @app.get("/health")
